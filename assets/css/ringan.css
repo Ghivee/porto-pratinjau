@@ -1,0 +1,32 @@
+/* Mode ringan untuk ponsel dan tablet (html[data-lite], dipasang apply.js).
+   Efek yang dilukis ulang tiap bingkai (buram, filter, topeng) diganti
+   gerak transparansi dan geser yang dikerjakan kartu grafis. */
+html[data-lite] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-lite] :is(.top, .tabs, #dt .tb) { background: var(--bg); }
+html[data-lite] body.ea-on .top { background: var(--bg); }
+
+/* Gerak masuk beranda */
+html[data-lite] .ea-hero [data-in] { clip-path: none !important; transition: opacity 0.55s var(--ea-ease) var(--d, 0s), translate 0.65s var(--ea-ease) var(--d, 0s), scale 0.8s var(--ea-ease) var(--d, 0s), transform 0.65s var(--ea-ease) var(--d, 0s); }
+html[data-lite] .ea-hero.ea-pre :is([data-in="write"], [data-in="frame"], [data-in="pad"], [data-in="portrait"]) { opacity: 0; translate: 0 18px; }
+html[data-lite] .ea-hero.ea-pre :is(.ea-pad, .ea-book-frame) { will-change: auto; }
+html[data-lite] .ea-name-first, html[data-lite] .ea-name-last { will-change: auto; }
+
+/* Pembuka: tanpa filter garis tepi dan tanpa topeng lingkaran */
+html[data-lite] .ea-splash { transition: opacity 0.4s ease; }
+html[data-lite] .ea-splash.leave { opacity: 0; pointer-events: none; }
+html[data-lite] .ea-splash-name { opacity: 0; translate: 0 14px; transition: opacity 0.35s ease, translate 0.55s var(--ea-ease); }
+html[data-lite] .ea-splash.tracing .ea-splash-name { opacity: 1; translate: 0 0; }
+
+/* Foto melayang dan kolase */
+html[data-lite] .ea-fl, html[data-lite] .ea-shot { animation: none !important; }
+html[data-lite] .ea-fl img, html[data-lite] .ea-fl img.on, html[data-lite] .ea-fl img.out { filter: none; transition: opacity 0.8s ease, scale 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Galeri */
+html[data-lite] .mg-ph { filter: none; transform: none; }
+html[data-lite] .mg-fb img { filter: none; transition: opacity 0.6s ease; }
+
+/* Etalase: baris sangat lebar tidak dijadikan lapisan 3D */
+html[data-lite] .px-rows, html[data-lite] .px-plane { transform-style: flat; will-change: auto; }
+html[data-lite] .px-card { box-shadow: none; transition: none; }
+html[data-lite] .px-card:hover { transform: none; }
+html[data-lite] .card:hover { transform: none; }

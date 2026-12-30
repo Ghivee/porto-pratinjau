@@ -1,0 +1,50 @@
+/* =========================================================
+   Suasana malam: cahaya biru dari sudut, judul small-caps abu perak,
+   menu aktif berbentuk pil. Warna dan font diatur di overrides.js (theme).
+   ========================================================= */
+:root { font-synthesis-weight: none; }
+
+/* Judul */
+:is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h, .alt-h) { letter-spacing: 0.012em; line-height: 1.08; }
+:is(.alt-case h3, .xp-item h4, .card .t) { letter-spacing: 0.015em; }
+#etalase .px-h em { font-style: normal; color: var(--ac-ink); }
+
+/* Tombol dan poin hasil di Unggulan */
+.alt-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.alt-live { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--ac); color: var(--on-ac); font: 600 14px var(--ui); transition: background var(--transition); }
+.alt-live:hover { background: var(--ac-ink); }
+.alt-live:focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; }
+.alt-acts .alt-go { border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--fg); }
+.alt-acts .alt-go:hover { border-color: var(--ac); }
+.alt-case .alt-pts { display: grid; gap: 10px; max-width: 58ch; margin: 0 0 24px; }
+.alt-case .alt-pts { padding-left: 18px; list-style: square; }
+.alt-case .alt-pts li { display: list-item; padding: 0; border: 0; border-radius: 0; font: 400 14.5px / 1.6 var(--ui); color: var(--fg); }
+
+/* Menu */
+@media (min-width: 761px) {
+  .top .top-links { gap: clamp(4px, 1.2vw, 18px); }
+  .top .top-links a { min-height: 34px; padding: 0 16px; border-radius: 999px; transition: background var(--transition), color var(--transition); }
+  .top .top-links a.on { background: var(--ac); color: var(--on-ac); }
+}
+
+html[data-theme="dark"] {
+  --malam: #0b3a5c;
+  --judul: #b4bdc9;
+}
+html[data-theme="dark"] :is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h, .alt-h, .alt-case h3, .xp-item h4) { color: var(--judul); }
+
+/* Cahaya sudut, bergantian sisi tiap bagian */
+html[data-theme="dark"] .ea-hero { background: radial-gradient(70% 90% at 100% 78%, var(--malam), transparent 72%), var(--bg); }
+html[data-theme="dark"] :is(#unggulan, #projek, #keahlian) { background: radial-gradient(46% 520px at 0% 0%, color-mix(in srgb, var(--malam) 80%, transparent), transparent 100%), var(--bg); }
+html[data-theme="dark"] :is(#profil, #galeri, #kontak) { background: radial-gradient(46% 520px at 100% 100%, color-mix(in srgb, var(--malam) 80%, transparent), transparent 100%), var(--bg); }
+
+/* Pembatas bagian: garis tipis, bukan pita terang */
+html[data-theme="dark"]:not([data-l-batas]) :is(.about, .ob, .et, .ch, .gl, .sk, .ct) { border-top: 1px solid var(--line-strong); }
+
+/* Kartu catatan selalu kertas terang, jadi stempelnya memakai biru tua */
+html[data-theme="dark"] .ea-hero .ea-pad { --ea-accent: #1f5f8f; --ac: #1f5f8f; }
+
+/* Teks panjang dan email memakai font isi */
+#dt .body .sum { font: 500 clamp(18px, 1.7vw, 22px) / 1.5 var(--ui); letter-spacing: 0; color: var(--fg); }
+.ct a.m { font-family: var(--ui); font-weight: 600; font-size: clamp(18px, 4vw, 52px); letter-spacing: -0.02em; }
+:is(h1, h2, h3, h4, .card .t, #dt .rd h2) { font-variant-ligatures: no-common-ligatures; }

@@ -1,0 +1,19 @@
+/* Tombol bahasa di bilah atas dan di bilah beranda */
+.lang-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; min-width: 40px; flex: none; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); border-radius: 50%; background: transparent; color: var(--fg); font: 700 12.5px var(--ui); letter-spacing: 0.04em; cursor: pointer; }
+.lang-btn:hover { border-color: var(--fg); }
+.ea-nav-cta .lang-btn { width: 44px; height: 44px; min-width: 44px; color: var(--ea-ink); border-color: color-mix(in srgb, var(--ea-ink) 35%, transparent); }
+@media (max-width: 760px) { .top .lang-btn { width: 44px; height: 44px; min-width: 44px; } }
+@media print { .lang-btn { display: none; } }
+
+/* Pergantian tema: transisi warna tiap elemen dan blur latar dimatikan selama
+   lingkaran berjalan, supaya snapshot GPU ringan dan tidak patah-patah. */
+html.theme-switching :is(.top, .tabs, #dt .tb, .mg-cap) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; animation-play-state: paused !important; }
+
+/* Email selalu satu baris; ukurannya disesuaikan app.js */
+.ct a.m { white-space: nowrap; max-width: 100%; overflow-wrap: normal; word-break: keep-all; }
+
+/* Tirai pergantian bahasa */
+.lang-curtain { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: var(--ac); color: var(--on-ac, #fff); transform: translate3d(0, 101%, 0); will-change: transform; }
+.lang-curtain span { font: 400 clamp(48px, 12vw, 150px) / 1 var(--serif); letter-spacing: -0.02em; }
+html[data-m-tombol="sembunyi"] .lang-btn { display: none !important; }

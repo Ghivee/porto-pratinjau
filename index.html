@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" as="image" href="assets/img/profile-hero.webp" imagesrcset="assets/img/profile-hero-720.webp 720w, assets/img/profile-hero.webp 1200w" imagesizes="(max-width: 760px) 66vw, 40vw" fetchpriority="high">
+  <meta name="pfp-fonts" content="Inter,Anton SC,Montserrat,Antonio">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/7607354f1c7c3aff.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/099fb394896d346c.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/06b16db7a969135d.woff2" crossorigin>
+  <script>
+    /* Muat ulang selalu mulai dari beranda: tanpa pemulihan gulir bawaan browser dan tanpa lompat ke bagian lama.
+       Alamat detail projek (/projek/...) tetap dipertahankan. */
+    (function () {
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "reload") {
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          var detail = function () { return location.hash.indexOf("#/projek/") === 0 || /^\/projek\/[^/]/.test(location.pathname); };
+          if (!detail()) {
+            var home = /^\/(profil|unggulan|etalase|projek|galeri|keahlian|kontak)\/?$/.test(location.pathname) ? "/" : location.pathname;
+            if (location.hash || home !== location.pathname) history.replaceState(null, "", home + location.search);
+          }
+          window.addEventListener("load", function () { if (!detail()) window.scrollTo(0, 0); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galang Ahmad Ghifari | Mobile &amp; Web Developer</title>
+  <meta name="description" content="Portofolio Galang Ahmad Ghifari, Mobile &amp; Web Developer: 17 projek IoT, web, dan mobile, publikasi ilmiah, serta pengalaman organisasi.">
+  <meta name="author" content="Galang Ahmad Ghifari">
+  <meta name="theme-color" content="#f1f4fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090e1a" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Galang Ahmad Ghifari | Mobile &amp; Web Developer">
+  <meta property="og:description" content="17 projek IoT, web, dan mobile, publikasi ilmiah, serta pengalaman organisasi.">
+  <meta property="og:url" content="https://ghivee.github.io/porto-pratinjau/">
+  <meta property="og:image" content="https://ghivee.github.io/porto-pratinjau/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/situs.css?v=0a45054a22">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Galang Ahmad Ghifari",
+    "jobTitle": "Mobile & Web Developer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Banjarnegara", "addressCountry": "ID" },
+    "knowsAbout": ["Internet of Things", "ESP32", "MQTT", "React", "Next.js", "Flutter", "Supabase"],
+    "sameAs": [
+      "https://github.com/Ghivee",
+      "https://www.linkedin.com/in/galangahmadghifari/",
+      "https://medium.com/@ghifariahmad212"
+    ]
+  }
+  </script>
+
+  <script>
+    /* Terapkan tema sedini mungkin agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+  
+  <div id="page">
+    <header class="top">
+      <a class="top-brand" href="#atas"><span translate="no">Galang</span></a>
+      <nav aria-label="Navigasi utama" class="top-links">
+        <a href="#profil" data-s="profil">Profil</a>
+        <a href="#unggulan" data-s="unggulan">Unggulan</a>
+        <a href="#projek" data-s="projek">Projek</a>
+        <a href="#galeri" data-s="galeri">Galeri</a>
+        <a href="#keahlian" data-s="keahlian">Keahlian</a>
+      </nav>
+      <div class="top-right">
+        <button type="button" class="lang-btn" data-no-i18n aria-label="Switch to English" lang="en">EN</button>
+        <button id="theme-toggle" type="button" aria-label="Ganti tema: gelap atau terang" aria-pressed="false" title="Ganti tema: gelap atau terang">
+        <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Buka menu">
+          <svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <a class="ea-cta ea-cta-diagonal" href="#kontak"><span class="ea-cta-label" data-t="hero_btn2">Hubungi saya</span><span aria-hidden="true" class="ea-cta-mark"><span class="ea-cta-arrow ea-cta-arrow-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ea-cta-arrow ea-cta-arrow-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Navigasi bagian">
+      <a href="#profil" data-s="profil">Profil</a>
+      <a href="#unggulan" data-s="unggulan">Unggulan</a>
+      <a href="#projek" data-s="projek">Projek</a>
+      <a href="#galeri" data-s="galeri">Galeri</a>
+      <a href="#keahlian" data-s="keahlian">Keahlian</a>
+      <a href="#kontak" data-s="kontak">Kontak</a>
+    </nav>
+
+    <noscript>
+      <p class="noscript">Daftar projek memerlukan JavaScript. Aktifkan JavaScript, atau lihat semua projek di <a href="https://github.com/Ghivee">github.com/Ghivee</a>.</p>
+    </noscript>
+
+    <main id="main" tabindex="-1">
+      <section class="ea-hero" id="atas" aria-label="Beranda">
+        <noscript><p class="noscript">Beranda memerlukan JavaScript. Lihat projek di <a href="https://github.com/Ghivee">github.com/Ghivee</a>.</p></noscript>
+      </section>
+
+      <section class="about" id="profil" aria-labelledby="xp-title">
+        <div class="xp" id="xp" aria-labelledby="xp-title">
+          <h3 class="xp-title" id="xp-title" data-t="h_xp">Pengalaman kerja</h3>
+          <ol class="xp-list" id="xp-list"></ol>
+        </div>
+      </section>
+
+      <section class="ob" id="unggulan" aria-labelledby="unggulan-title">
+        <div id="ob-mount"></div>
+      </section>
+
+      <section class="et" id="etalase" aria-labelledby="etalase-title">
+        <div class="px" id="px">
+          <div class="px-stage">
+            <div class="px-intro">
+              <p class="px-eb" data-t="px_eb">Etalase</p>
+              <h2 class="px-h" id="etalase-title">Semua projek <em>saya.</em></h2>
+            </div>
+            <div class="px-rows" id="px-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch" id="projek" aria-labelledby="projek-title">
+        <div class="ch-head">
+          <div class="side">
+            <h2 id="projek-title" data-t="h_projek">Projek</h2>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Saring projek menurut kategori"></div>
+        </div>
+        <div class="rows" id="rows"></div>
+        <div class="rows-more" id="rows-more"></div>
+      </section>
+
+      <section class="gl" id="galeri" aria-labelledby="galeri-title">
+        <div class="gl-head">
+          <h2 id="galeri-title" data-t="h_galeri">Galeri</h2>
+        </div>
+        <div id="mg"></div>
+        <noscript><p class="noscript-gl">Galeri memerlukan JavaScript.</p></noscript>
+      </section>
+
+      <section class="sk" id="keahlian" aria-labelledby="keahlian-title">
+        <div class="sk-head">
+          <h2 id="keahlian-title" data-t="h_keahlian">Keahlian</h2>
+        </div>
+        <div class="sk-grid" id="skills"></div>
+      </section>
+
+      <section class="ct" id="kontak" aria-labelledby="kontak-title">
+        <p class="n" data-t="h_kontak">Kontak</p>
+        <h2 id="kontak-title" class="sr-only">Kontak</h2>
+        <a class="m" id="email" href="#kontak"></a>
+        <button class="copy" id="copy-email" type="button" data-t="copy_btn">Salin email</button>
+        <div class="socials" id="socials"></div>
+        <div class="ft">
+          <span>© <span id="year">2026</span> <span id="footer-name">Galang Ahmad Ghifari</span></span>
+          <a href="#atas"><span data-t="back_top">Kembali ke atas</span> ↑</a>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Tangkapan layar ukuran penuh" aria-hidden="true">
+    <button class="lb-close" type="button" aria-label="Tutup tampilan penuh">Tutup ✕</button>
+    <div class="lb-scroll"><img alt="" width="1600" height="1000"></div>
+    <p class="lb-cap"></p>
+  </div>
+
+  <div id="dt" role="dialog" aria-modal="true" aria-labelledby="dt-title" aria-hidden="true">
+    <div class="tb">
+      <button id="bk" type="button" aria-label="Tutup detail">← Kembali</button>
+      <span class="c" id="ct" aria-live="polite"></span>
+      <span class="nav-btns">
+        <button id="pr" type="button" aria-label="Projek sebelumnya">←</button>
+        <button id="nt" type="button" aria-label="Projek berikutnya">→</button>
+      </span>
+    </div>
+    <div id="dc" data-no-i18n></div>
+  </div>
+
+  <script defer src="assets/js/awal.js?v=9098a8924f"></script>
+  <script defer src="assets/js/overrides.js"></script>
+  <script defer src="assets/js/situs.js?v=b31acfb45a"></script>
+</body>
+</html>

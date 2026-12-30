@@ -1,0 +1,32 @@
+/* =========================================================
+   Ukuran dan warna tambahan dari admin. Variabelnya diisi apply.js;
+   tanpa pengaturan, semua bernilai bawaan.
+   ========================================================= */
+:is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h) { zoom: var(--z-head, 1); }
+:is(.xp-item p.tx, .xp-item .org, .xp-item .per, .xp-item li, .ob-sum, .ob-pts, .ob-meta, .card .sm, .card .tg, .mg-desc, .sk-panel li, .soc-tx) { zoom: var(--z-body, 1); }
+:is(.xp-item h4, .card .t, .mg-detail h3, .px-line b, .px-name b) { zoom: var(--z-title, 1); }
+@media (min-width: 761px) { #unggulan .ob-h { zoom: var(--z-title, 1); } }
+.ea-intro-about p { zoom: var(--z-hero, 1); }
+.top-links a, .ea-nav-link { zoom: var(--z-nav, 1); }
+@media (max-width: 600px) {
+  :is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h) { zoom: var(--z-head-m, 1); }
+  :is(.xp-item h4, .card .t, .mg-detail h3, .px-line b, .px-name b) { zoom: var(--z-title-m, 1); }
+}
+html[data-lh] :is(.xp-item p.tx, .ob-sum, .ob-pts li, .card .sm, .mg-desc, .h2-text, .ea-intro-about p, .px-view figcaption) { line-height: var(--lh) !important; }
+html[data-ls] :is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h) { letter-spacing: var(--ls) !important; }
+
+/* Nama di beranda klasik: ukuran dan warna */
+.ea-hero .ea-name-first:not(.ea-ink-first) { color: var(--name1, var(--ea-accent)); }
+.ea-hero .ea-name-last:not(.ea-ink-last) { color: var(--name2, var(--ea-ink)); }
+.ea-hero .ea-name-first, .ea-hero .ea-name-last { scale: var(--z-name, 1); transform-origin: left bottom; }
+.ea-hero .ea-name-last { transform-origin: right bottom; }
+.ea-hero { background: var(--hero-bg, var(--ea-page)); }
+html[data-hero-bg] .ea-hero { --ea-page: var(--hero-bg); }
+.ea-name-first, .ea-name-last, .ea-splash-name { font-weight: var(--name-weight, 900); }
+
+/* Judul yang diperbesar atau font lebar tidak boleh mendorong kontrol keluar layar */
+@media (max-width: 600px) {
+  #unggulan .ob-head { flex-wrap: wrap; }
+  #unggulan .ob-head .sk-head { min-width: 0; max-width: 100%; }
+  :is(#unggulan .ob-head h2, #projek .side h2, #galeri .gl-head h2, #keahlian .sk-head h2, #profil .xp-title, #etalase .px-h) { max-width: 100%; overflow-wrap: anywhere; }
+}

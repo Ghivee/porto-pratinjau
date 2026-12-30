@@ -1,0 +1,117 @@
+/* =========================================================
+   Diagram di halaman detail projek: activity diagram dan use case.
+   Garis dan isian mengikuti variabel tema (terang dan gelap).
+   ========================================================= */
+
+.dgs { margin: 56px 0 0; max-width: 100%; }
+.dgs h3 {
+  margin: 0 0 8px;
+  font: 400 30px/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+.dgs-p { max-width: 62ch; margin: 0 0 20px; color: var(--mut); font: 400 15px/1.7 var(--ui); }
+
+.dg-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  padding: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.dg-wrap:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+.dg { display: block; width: 100%; height: auto; margin: 0 auto; font-family: var(--ui); }
+
+/* jalur */
+.dg-lane { fill: transparent; }
+.dg-lane.alt { fill: color-mix(in srgb, var(--fg) 4%, transparent); }
+.dg-lh { fill: color-mix(in srgb, var(--fg) 7%, transparent); }
+.dg-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.dg-lt { fill: var(--fg); font: 600 12px var(--ui); }
+
+/* simpul */
+.dg-act { fill: var(--bg); stroke: var(--ac); stroke-width: 1.4; }
+.dg-dec { fill: var(--ac-bg); stroke: var(--ac); stroke-width: 1.4; }
+.dg-start { fill: var(--fg); }
+.dg-endo { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+.dg-tx { fill: var(--fg); font: 400 12.5px var(--ui); }
+.dg-tq { font-size: 12px; }
+
+/* garis */
+.dg-e { fill: none; stroke: var(--mut); stroke-width: 1.3; }
+.dg-e.dash { stroke-dasharray: 5 4; }
+.dg marker path { fill: var(--mut); }
+.dg-yn { fill: var(--ac-ink); font: 600 11px var(--mono); }
+
+/* use case */
+.dg-sys { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.dg-st { fill: var(--mut); font: 500 12px var(--mono); }
+.dg-uc { fill: var(--ac-bg); stroke: var(--ac); stroke-width: 1.3; }
+.dg-ln { stroke: var(--mut); stroke-width: 1.1; }
+.dg-ac circle, .dg-ac path { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; }
+.dg-an { font-weight: 600; font-size: 12px; }
+.dg-rl { fill: var(--mut); font: italic 11px var(--ui); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+
+.dg-alt { margin-top: 12px; color: var(--mut); font: 400 14px/1.6 var(--ui); }
+.dg-alt summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--ac-ink); font-weight: 500; }
+.dg-alt summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: var(--radius-sm); }
+.dg-alt ol, .dg-alt ul { margin: 4px 0 0; padding-left: 1.3em; }
+.dg-alt li { margin-bottom: 4px; }
+.dg-alt b { color: var(--fg); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .dgs { margin-top: 44px; }
+  .dg-wrap { padding: 10px; }
+}
+
+/* Diagram lebar tidak boleh melebarkan halaman: kolom grid boleh menyusut, diagram yang digeser */
+.art .body, .art aside { min-width: 0; }
+
+/* ---------- Bentuk ponsel ---------- */
+.dgm, .dgm-uc, .dgm-toggle { display: none; }
+@media (max-width: 700px) {
+  .dgm { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; counter-reset: dgm; }
+  .dgm-s { --h: calc(var(--l) * 67); position: relative; counter-increment: dgm; padding: 12px 14px 14px 54px; border: 1px solid var(--card-line); border-radius: 14px; background: var(--card); }
+  .dgm-s::before { content: counter(dgm); position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ac); color: var(--on-ac, #fff); font: 700 13px var(--ui); }
+  /* garis penghubung ke langkah berikutnya */
+  .dgm-s:not(:last-child)::after { content: ""; position: absolute; left: 26px; top: 100%; width: 2px; height: 26px; background: var(--line-strong); }
+  .dgm-s.ask { border: 1.5px dashed var(--ac); background: var(--ac-bg); }
+  .dgm-s.ask::before { border-radius: 8px; rotate: 45deg; content: "?"; rotate: 0deg; }
+  .dgm-who { display: inline-block; margin-bottom: 6px; padding: 2px 9px; border-radius: 99px; background: hsl(var(--h) 55% 50% / 0.16); color: var(--fg); font: 600 11.5px var(--ui); }
+  .dgm-t { margin: 0; font: 400 15px/1.55 var(--ui); }
+  .art .dgm ul.dgm-br { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .art .dgm .dgm-br li { margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font: 400 13px/1.4 var(--ui); }
+  .dgm-br b { display: block; color: var(--ac-ink); }
+  .dgm-go { margin: 8px 0 0; color: var(--ac-ink); font: 600 12.5px var(--ui); }
+  .dgm-uc { display: grid; gap: 12px; }
+  .dgm-sys { margin: 0; color: var(--mut); font: 500 12.5px var(--mono); }
+  .dgm-ac { padding: 14px; border: 1px solid var(--card-line); border-radius: 14px; background: var(--card); }
+  .dgm-ac.ext { border-style: dashed; }
+  .art .dgm-ac h4 { margin: 0 0 10px; font: 700 15px var(--ui); }
+  .art .dgm-ac ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .art .dgm-ac li { margin: 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); border-radius: 22px; background: var(--ac-bg); font: 400 14px/1.45 var(--ui); }
+  .dgm-ac small { display: block; margin-top: 4px; color: var(--mut); font: italic 12.5px var(--ui); }
+  .dgs .dg-wrap, .dgs .dg-alt, .dgs:not(.show-svg) .dgs-p { display: none; }
+  .dgm-toggle { display: inline-flex; align-items: center; min-height: 44px; margin: 14px 0 0; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--fg); font: 500 14px var(--ui); }
+  .dgs.show-svg .dg-wrap { display: block; margin-top: 12px; }
+}
+.dg-wrap { max-width: 100%; }
+
+/* Admin memilih gambar diagram sebagai tampilan ponsel */
+@media (max-width: 700px) {
+  html[data-m-diagram="gambar"] .dgs :is(.dgm, .dgm-uc, .dgm-toggle) { display: none; }
+  html[data-m-diagram="gambar"] .dgs .dg-wrap, html[data-m-diagram="gambar"] .dgs .dg-alt { display: block; }
+  html[data-m-diagram="gambar"] .dgs .dgs-p { display: block; }
+}
+
+/* Ponsel: gambar versi satu kolom yang pas selebar layar; versi lebar disembunyikan. */
+.dg-narrow { display: none; }
+.dg-who { fill: var(--ac-ink); font: 700 10.5px var(--ui); letter-spacing: 0.04em; text-transform: uppercase; }
+.dg-sep { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+@media (max-width: 700px) {
+  .dg-wrap .dg:not(.dg-narrow) { display: none; }
+  .dg-wrap .dg-narrow { display: block; max-width: 400px; }
+  .dg-wrap { overflow-x: visible; padding: 12px 8px; }
+  .dg-narrow .dg-tx { font-size: 12.5px; }
+  .dg-narrow .dg-an { font-size: 11.5px; }
+}

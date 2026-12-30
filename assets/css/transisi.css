@@ -1,0 +1,39 @@
+/* Buka, pindah, dan tutup detail projek. Hanya posisi dan transparansi yang
+   digerakkan, supaya mulus di ponsel. */
+#dt { transform: translate3d(0, 56px, 0) scale(0.985); opacity: 0; box-shadow: none; transition: transform calc(0.34s * var(--k, 1)) cubic-bezier(0.4, 0, 1, 1), opacity calc(0.26s * var(--k, 1)) ease, visibility 0s calc(0.34s * var(--k, 1)); will-change: transform, opacity; }
+#dt.open { transform: none; opacity: 1; transition: transform calc(0.55s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1), opacity calc(0.3s * var(--k, 1)) ease, visibility 0s; }
+/* Bagian-bagian halaman menyusul bergantian */
+#dt.open .art > .art-head { animation: dt-up calc(0.55s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) both; }
+#dt.open .art > .art-stage { animation: dt-up calc(0.6s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+#dt.open .art > aside { animation: dt-up calc(0.6s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
+#dt.open .art > .body > * { animation: dt-up calc(0.65s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) 0.09s both; }
+#dt.open .art > .body > .sum { animation-delay: 0.06s; }
+#dt.open #dc.in-next .art { animation: dt-next calc(0.45s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) both; }
+#dt.open #dc.in-prev .art { animation: dt-prev calc(0.45s * var(--k, 1)) cubic-bezier(0.16, 1, 0.3, 1) both; }
+#dt.open #dc:is(.in-next, .in-prev) .art :is(.art-head, .art-stage, aside, .body > *) { animation: none; }
+@keyframes dt-up { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes dt-next { from { opacity: 0; translate: 64px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes dt-prev { from { opacity: 0; translate: -64px 0; } to { opacity: 1; translate: 0 0; } }
+/* ---------- Pilihan dari admin ---------- */
+html[data-m-laju="cepat"] { --k: 0.65; }
+html[data-m-laju="lambat"] { --k: 1.5; }
+html[data-m-detail="samping"] #dt:not(.open) { transform: translate3d(100%, 0, 0); opacity: 1; }
+html[data-m-detail="zoom"] #dt:not(.open) { transform: scale(0.86); }
+html[data-m-detail="pudar"] #dt:not(.open) { transform: none; }
+html[data-m-detail="langsung"] #dt, html[data-m-detail="langsung"] #dt.open { transition: none; }
+html[data-m-detail="langsung"] #dt:not(.open) { transform: none; }
+html[data-m-detail="langsung"] #dt.open .art, html[data-m-detail="langsung"] #dt.open .art * { animation: none; }
+html[data-m-susul="mati"] #dt.open .art :is(.art-head, .art-stage, aside, .body > *) { animation: none; }
+html[data-m-pindah="pudar"] #dt.open #dc:is(.in-next, .in-prev) .art { animation-name: dt-fade; }
+html[data-m-pindah="langsung"] #dt.open #dc:is(.in-next, .in-prev) .art { animation: none; }
+@keyframes dt-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { #dt, #dt.open { transform: none; transition: opacity 0.15s ease, visibility 0s; } #dt:not(.open) { transition: opacity 0.15s ease, visibility 0s 0.15s; } #dt.open .art, #dt.open .art * { animation: none !important; } }
+
+/* Bagian bawah halaman detail (poin, diagram) baru dihitung saat mendekati layar,
+   supaya buka, pindah, dan tutup projek tetap ringan di ponsel. */
+#dc .dgs { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+/* Bingkai tidak pernah tampak kosong polos selagi gambar diunduh. */
+#dc .dev-screen { background: linear-gradient(100deg, transparent 35%, color-mix(in srgb, var(--fg) 9%, transparent) 50%, transparent 65%) 0 0 / 300% 100%, var(--shot-bg, var(--bg-soft)); animation: shot-wait 1.2s linear 3; }
+@keyframes shot-wait { from { background-position: 100% 0, 0 0; } to { background-position: 0 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { #dc .dev-screen { animation: none; } }
